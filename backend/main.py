@@ -1,8 +1,11 @@
+
 import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+import os, sys
+if sys.platform == "win32":
+    os.environ.setdefault("WEASYPRINT_DLL_DIRECTORIES", r"C:\msys64\ucrt64\bin")
 from backend.core.config import(
     ALLOWED_ORIGINS, 
     APP_DESCRIPTION, 
@@ -79,6 +82,6 @@ if __name__=='__main__':
     uvicorn.run(
         'backend.main:app',
         host    = '0.0.0.0',
-        port    = 8000,
+        port    = 8001,
         reload  = True,    # Auto-restart on code changes (dev only)
     )
